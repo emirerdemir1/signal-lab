@@ -52,6 +52,12 @@ class TestLowpass(unittest.TestCase):
     def test_taps_validation(self):
         with self.assertRaises(ValueError):
             lowpass(0.2, 2)
+        # Fewer than five taps: the Hann window is zero at both ends, so the
+        # design would collapse and lose its cutoff.
+        for taps in (1, 3, 4):
+            with self.subTest(taps=taps):
+                with self.assertRaises(ValueError):
+                    lowpass(0.2, taps)
 
 
 class TestHighpass(unittest.TestCase):
@@ -102,7 +108,7 @@ class TestConvolve(unittest.TestCase):
 
 class TestResponseHelpers(unittest.TestCase):
     def test_magnitude_db_floor(self):
-        self.assertGreaterEqual(magnitude_db([0.0, 0.0], 0.1), -300.0)
+        self.assertEqual(magnitude_db([0.0, 0.0], 0.1), -300.0)
 
     def test_response_sweep_length(self):
         h = lowpass(0.2, 31)

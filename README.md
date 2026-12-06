@@ -201,7 +201,7 @@ python -m unittest discover -s tests -t .
 Expected result:
 
 ```text
-Ran 59 tests in ...s
+Ran 60 tests in ...s
 
 OK
 ```

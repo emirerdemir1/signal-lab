@@ -45,10 +45,16 @@ def _run_spectrum(args):
         raise SystemExit("--n must be >= 1")
     sample_rate = args.sample_rate
 
-    signal = [math.sin(2.0 * math.pi * args.freq * i) for i in range(n)]
+    if sample_rate <= 0.0:
+        raise SystemExit("--sample-rate must be > 0")
+
+    signal = [
+        math.sin(2.0 * math.pi * args.freq * i / sample_rate) for i in range(n)
+    ]
     if args.freq2 is not None:
         signal = [
-            signal[i] + 0.5 * math.sin(2.0 * math.pi * args.freq2 * i)
+            signal[i]
+            + 0.5 * math.sin(2.0 * math.pi * args.freq2 * i / sample_rate)
             for i in range(n)
         ]
 

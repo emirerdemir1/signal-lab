@@ -35,13 +35,15 @@ def lowpass(cutoff, taps):
     """Design a windowed-sinc low-pass FIR filter.
 
     ``cutoff`` is in cycles/sample and must satisfy ``0 < cutoff < 0.5``.
-    ``taps`` must be >= 3.  A Hann window is applied and the coefficients are
-    normalised so their sum is exactly ``1``.
+    ``taps`` must be >= 5.  A Hann window is applied and the coefficients are
+    normalised so their sum is exactly ``1``.  (A Hann window is zero at both
+    ends, so with fewer than five taps the filter collapses and loses its
+    cutoff.)
     """
     if not (0.0 < cutoff < 0.5):
         raise ValueError("cutoff must satisfy 0 < cutoff < 0.5, got %r" % cutoff)
-    if taps < 3:
-        raise ValueError("taps must be >= 3, got %d" % taps)
+    if taps < 5:
+        raise ValueError("taps must be >= 5, got %d" % taps)
 
     mid = (taps - 1) / 2.0
     window = hann(taps)
@@ -62,8 +64,8 @@ def highpass(cutoff, taps):
         raise ValueError("highpass requires an odd number of taps, got %d" % taps)
     if not (0.0 < cutoff < 0.5):
         raise ValueError("cutoff must satisfy 0 < cutoff < 0.5, got %r" % cutoff)
-    if taps < 3:
-        raise ValueError("taps must be >= 3, got %d" % taps)
+    if taps < 5:
+        raise ValueError("taps must be >= 5, got %d" % taps)
 
     h = [-x for x in lowpass(cutoff, taps)]
     mid = (taps - 1) // 2
@@ -80,8 +82,8 @@ def bandpass(low, high, taps):
         raise ValueError(
             "requires 0 < low < high < 0.5, got low=%r high=%r" % (low, high)
         )
-    if taps < 3:
-        raise ValueError("taps must be >= 3, got %d" % taps)
+    if taps < 5:
+        raise ValueError("taps must be >= 5, got %d" % taps)
 
     lp_high = lowpass(high, taps)
     lp_low = lowpass(low, taps)

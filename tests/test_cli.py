@@ -79,6 +79,21 @@ class TestSpectrumCommand(_TempOutMixin, unittest.TestCase):
             self.assertLessEqual(peak["frequency_hz"], 0.5)
         self.assertAlmostEqual(summary["dominant_frequency"], 0.1, places=2)
 
+    def test_sample_rate_is_used_for_the_tone(self):
+        main(
+            [
+                "spectrum", "--freq", "100", "--sample-rate", "1000",
+                "--n", "128", "--out", str(self.out),
+            ]
+        )
+        with (self.out / "summary.json").open() as fh:
+            summary = json.load(fh)
+        # 100 Hz at fs = 1000 Hz, n = 128 -> bin 12.8 -> nearest bin 13.
+        bin_hz = 1000.0 / 128.0
+        self.assertAlmostEqual(
+            summary["dominant_frequency"], 13 * bin_hz, delta=bin_hz
+        )
+
 
 class TestDesignCommand(_TempOutMixin, unittest.TestCase):
     def test_creates_files_lowpass(self):
