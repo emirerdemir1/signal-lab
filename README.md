@@ -218,5 +218,5 @@ Copyright (c) 2026 Emir Erdemir.
 
 ## Related repositories
 
-- [rlc-response](https://github.com/emirerdemir1/rlc-response)
-- [filter-design](https://github.com/emirerdemir1/filter-design)
+- [netlist-solver](https://github.com/emirerdemir1/netlist-solver)
+- [comm-lab](https://github.com/emirerdemir1/comm-lab)
