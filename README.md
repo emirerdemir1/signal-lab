@@ -1,5 +1,7 @@
 # signal-lab
 
+[![tests](https://github.com/emirerdemir1/signal-lab/actions/workflows/tests.yml/badge.svg)](https://github.com/emirerdemir1/signal-lab/actions/workflows/tests.yml)
+
 **Dependency-free DSP primitives, written from scratch.**
 
 `signal-lab` is a small, pure-Python toolkit for the discrete Fourier transform,
