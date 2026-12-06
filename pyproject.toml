@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "signal-lab"
+version = "0.1.0"
+description = "Dependency-free DSP primitives: DFT/FFT, window functions, and FIR filter design."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Emir Erdemir" }]
+keywords = ["dsp", "dft", "fft", "fir", "signal-processing", "spectral-analysis"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering",
+]
+
+[project.scripts]
+signal-lab = "signal_lab.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/emirerdemir1/signal-lab"
+
+[tool.setuptools]
+packages = ["signal_lab"]
